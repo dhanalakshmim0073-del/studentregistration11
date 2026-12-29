@@ -1,0 +1,315 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Rich CSS Animated Gradient + Subtle Grid Background */
+body {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.22) 0%, transparent 40%),
+        linear-gradient(-45deg, #0f172a, #1e293b, #1e1b4b, #0c4a6e);
+    background-size: 100% 100%, 100% 100%, 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+    color: #1e293b;
+    position: relative;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 0%, 0% 0%, 0% 50%; }
+    50% { background-position: 0% 0%, 0% 0%, 100% 50%; }
+    100% { background-position: 0% 0%, 0% 0%, 0% 50%; }
+}
+
+/* Subtle decorative floating orbs behind the card */
+.bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.orb-1 {
+    width: 320px;
+    height: 320px;
+    background: rgba(37, 99, 235, 0.35);
+    top: -80px;
+    left: -80px;
+}
+
+.orb-2 {
+    width: 360px;
+    height: 360px;
+    background: rgba(16, 185, 129, 0.25);
+    bottom: -100px;
+    right: -100px;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    width: 100%;
+    max-width: 780px;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+}
+
+.form-header {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    padding: 30px;
+    text-align: center;
+}
+
+.form-header.success {
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+}
+
+.header-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.form-header h1 {
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+}
+
+.form-header p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+}
+
+form, .summary-body {
+    padding: 30px 32px;
+}
+
+.section-title {
+    font-size: 1.05rem;
+    color: #1e40af;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+    margin: 22px 0 16px;
+}
+
+.section-title:first-of-type {
+    margin-top: 0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    color: #334155;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="url"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    background: #f8fafc;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.input-error {
+    border-color: #dc2626 !important;
+    background: #fef2f2 !important;
+}
+
+.error-msg {
+    color: #dc2626;
+    font-size: 0.78rem;
+    margin-top: 4px;
+    display: block;
+    min-height: 14px;
+}
+
+.checkbox-group, .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+.checkbox-group label, .radio-group label {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    background: #f1f5f9;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.declaration-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.declaration-box input {
+    margin-top: 3px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+button, .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 0.12s, box-shadow 0.2s, background 0.2s;
+}
+
+button[type="submit"], .btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    flex: 2;
+}
+
+button[type="submit"]:hover, .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+button[type="reset"], .btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+    flex: 1;
+}
+
+button[type="reset"]:hover, .btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+/* Output Table Styling (submit.php) */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.data-table th, .data-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 0.93rem;
+}
+
+.data-table th {
+    width: 34%;
+    color: #475569;
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 2px 4px 2px 0;
+}
+
+.status-chip {
+    display: inline-block;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    form, .summary-body {
+        padding: 22px 18px;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+        padding: 0;
+    }
+    .bg-orb, .form-actions {
+        display: none !important;
+    }
+    .container {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+    }
+}
